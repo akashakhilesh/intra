@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntraDay Pro - Veteran Trading System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">IntraDay Pro</h1>
+                <div class="market-status">
+                    <span class="status-indicator open"></span>
+                    <span>NSE OPEN</span>
+                    <span class="current-time">10:45 AM</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="main-content">
+            <!-- Capital Overview -->
+            <section class="capital-overview">
+                <div class="capital-card">
+                    <h3>Trading Capital</h3>
+                    <div class="capital-amount">₹1,00,000</div>
+                    <div class="daily-pnl positive">+₹2,450 (2.45%)</div>
+                </div>
+                <div class="risk-meter">
+                    <h3>Risk Exposure</h3>
+                    <div class="risk-bar">
+                        <div class="risk-fill" style="width: 15%"></div>
+                    </div>
+                    <span class="risk-percentage">1.5% of Capital at Risk</span>
+                </div>
+                <div class="market-overview">
+                    <h3>Market Conditions</h3>
+                    <div class="market-stats">
+                        <div class="stat">
+                            <span class="label">NIFTY 50</span>
+                            <span class="value positive">24,850.75 (+0.45%)</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label">Volatility</span>
+                            <span class="value">Moderate</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label">Sentiment</span>
+                            <span class="value bullish">Bullish</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Top 5 Intraday Picks -->
+            <section class="trading-picks">
+                <h2>Top 5 Intraday Picks - Live @ 10:45 AM</h2>
+                <div class="picks-table-container">
+                    <table class="picks-table">
+                        <thead>
+                            <tr>
+                                <th>Stock</th>
+                                <th>Entry</th>
+                                <th>Stop Loss</th>
+                                <th>Target</th>
+                                <th>Qty (5x)</th>
+                                <th>Risk:Reward</th>
+                                <th>Technical Reason</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="picks-tbody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Capital Allocation Engine -->
+            <section class="capital-allocation">
+                <h2>Capital Allocation Engine</h2>
+                <div class="allocation-controls">
+                    <div class="control-group">
+                        <label for="total-capital">Total Capital (₹)</label>
+                        <input type="number" id="total-capital" value="100000" min="50000" max="5000000" step="10000">
+                    </div>
+                    <div class="control-group">
+                        <label for="risk-per-trade">Risk per Trade (%)</label>
+                        <select id="risk-per-trade">
+                            <option value="1">1%</option>
+                            <option value="1.5" selected>1.5%</option>
+                            <option value="2">2%</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="leverage">Leverage</label>
+                        <select id="leverage">
+                            <option value="1">1x</option>
+                            <option value="2">2x</option>
+                            <option value="3">3x</option>
+                            <option value="5" selected>5x</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="allocation-summary">
+                    <div class="summary-item">
+                        <span class="label">Capital per Trade:</span>
+                        <span class="value" id="capital-per-trade">₹20,000</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Buying Power per Trade:</span>
+                        <span class="value" id="buying-power">₹1,00,000</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Max Risk per Trade:</span>
+                        <span class="value" id="max-risk">₹1,500</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Risk Management Panel -->
+            <section class="risk-management">
+                <h2>Risk Management</h2>
+                <div class="risk-cards">
+                    <div class="risk-card">
+                        <h3>Daily Loss Tracker</h3>
+                        <div class="loss-amount">-₹750</div>
+                        <div class="loss-percentage">0.75% of Capital</div>
+                        <div class="warning-threshold">⚠️ Limit: 5% (₹5,000)</div>
+                    </div>
+                    <div class="risk-card">
+                        <h3>Position Summary</h3>
+                        <div class="position-stats">
+                            <div class="stat">
+                                <span>Active Positions:</span>
+                                <span>2/5</span>
+                            </div>
+                            <div class="stat">
+                                <span>Open Risk:</span>
+                                <span>₹3,000</span>
+                            </div>
+                            <div class="stat">
+                                <span>Potential Reward:</span>
+                                <span>₹5,400</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="risk-card">
+                        <h3>Risk Controls</h3>
+                        <button class="btn btn--outline" id="lock-trading">Lock Trading for Today</button>
+                        <div class="consecutive-losses">
+                            <span>Consecutive Losses: 0/3</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trading Coach Module -->
+            <section class="trading-coach">
+                <h2>Trading Coach</h2>
+                <div class="coach-content">
+                    <div class="wisdom-quote">
+                        <div class="quote-text" id="wisdom-quote">
+                            "Mastery is in execution and risk, not in prediction."
+                        </div>
+                        <button class="btn btn--secondary" id="next-quote">Next Wisdom</button>
+                    </div>
+                    <div class="emotional-state">
+                        <h3>Emotional Check</h3>
+                        <div class="emotion-status">
+                            <span class="status-light green"></span>
+                            <span>Disciplined State - Ready to Trade</span>
+                        </div>
+                    </div>
+                    <div class="core-principles">
+                        <h3>Core Principles</h3>
+                        <ul>
+                            <li>✓ Legacy is built one good decision at a time</li>
+                            <li>✓ No trade is better than a bad trade</li>
+                            <li>✓ Protect your capital above all else</li>
+                            <li>✓ Your first loss is your best loss</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Performance Analytics -->
+            <section class="performance-analytics">
+                <h2>Performance Analytics</h2>
+                <div class="analytics-grid">
+                    <div class="metric-card">
+                        <h3>Win Rate</h3>
+                        <div class="metric-value">68%</div>
+                        <div class="metric-trend positive">+2% this month</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Avg Risk:Reward</h3>
+                        <div class="metric-value">1:1.7</div>
+                        <div class="metric-trend positive">Above target</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Total Trades</h3>
+                        <div class="metric-value">127</div>
+                        <div class="metric-trend">This month</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Best Setup</h3>
+                        <div class="metric-value">VWAP Breakout</div>
+                        <div class="metric-trend positive">72% win rate</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Monthly Return</h3>
+                        <div class="metric-value">+12.4%</div>
+                        <div class="metric-trend positive">Above target</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Max Drawdown</h3>
+                        <div class="metric-value">-3.2%</div>
+                        <div class="metric-trend">Within limits</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
